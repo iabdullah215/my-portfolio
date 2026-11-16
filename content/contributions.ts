@@ -72,6 +72,19 @@ export const TYPE_META: Record<
 // --- Entries -----------------------------------------------------------------
 export const contributions: Contribution[] = [
   {
+    type: "cve",
+    ref: "CVE-2026-112339",
+    title:
+      "The fluent-forward module verifies the collector's certificate chain but never the name on the certificate",
+    target: "wazuh/wazuh",
+    description:
+      "wm_fluent_ssl_ctx loaded the configured <ca_file> and switched peer verification on, so the chain was checked, but nothing ever bound the certificate to a name: no hostname call, and no use of Wazuh's own check_x509_cert that the agent enrollment path already calls after chain validation. Any host holding a certificate issued by that same CA was accepted as the collector whatever name it carried and whatever <address> the module was pointed at, so an on-path attacker could impersonate the Fluentd collector and read the forwarded telemetry while the logs showed an ordinary verified connection. CVSS 5.9, fixed in 4.14.9.",
+    date: "2026-11-06",
+    status: "Published",
+    url: "https://github.com/wazuh/wazuh/security/advisories/GHSA-v8ww-qhjh-j6w9",
+    tags: ["c", "security", "tls", "cwe-297"],
+  },
+  {
     type: "advisory",
     ref: "VULN-206696",
     title:
