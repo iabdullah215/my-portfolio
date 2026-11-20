@@ -72,6 +72,19 @@ export const TYPE_META: Record<
 // --- Entries -----------------------------------------------------------------
 export const contributions: Contribution[] = [
   {
+    type: "advisory",
+    ref: "GHSA-rq7v-q562-vwcq",
+    title:
+      "Symlinks in a tar archive let a write land outside the extraction directory",
+    target: "argoproj/argo-cd",
+    description:
+      "The tar extractor checked each entry's destination path as text and never resolved symlinks that earlier entries in the same archive had already created, so an archive could chain two symlinks, point the second out of the destination and then write a regular file through that chain. The write landed outside the extraction directory and extraction still reported success. It is reachable on the repo-server through the GetManifestsWithFiles API behind local diffs and syncs, which anyone who can view an Application can call including the built-in role:readonly, and in Config Management Plugin sidecars, where the write can replace the plugin's own executable. Present since 2.4.0. CVSS 8.5, fixed in 3.3.16, 3.4.11, 3.5.5 and 3.6.0-rc3; credited in the advisory as an independent reporter.",
+    date: "2026-11-20",
+    status: "Published",
+    url: "https://github.com/argoproj/argo-cd/security/advisories/GHSA-rq7v-q562-vwcq",
+    tags: ["go", "security", "path-traversal", "cwe-59"],
+  },
+  {
     type: "cve",
     ref: "CVE-2026-112339",
     title:
