@@ -15,6 +15,7 @@ import {
 } from "@/components/command-palette";
 import { ConsoleEgg } from "@/components/console-egg";
 import { Footer } from "@/components/footer";
+import { FooterScene } from "@/components/footer-scene";
 import { ScrollTop } from "@/components/scroll-top";
 import { Analytics } from "@/components/analytics";
 import { AnalyticsEvents } from "@/components/analytics-events";
@@ -118,6 +119,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
 
             <Footer />
           </div>
+          {/* Full-bleed horizon under the footer. Lives outside the centered
+              column so it can span the viewport without the 100vw/scrollbar
+              overflow that an `overflow-x` fix would trade for a broken
+              sticky header. Hides itself on the profile route. */}
+          <FooterScene />
           <CommandPalette posts={palettePosts} />
           <ConsoleEgg />
           <ScrollTop />
