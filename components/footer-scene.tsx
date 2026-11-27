@@ -11,34 +11,52 @@ import { useTheme } from "next-themes";
  * into a beanbag with a laptop propped on their knees, lid tilted away so the
  * screen throws its light back onto their face.
  *
- *   h hair   s skin   e eye   c hoodie   d hoodie shade
- *   p legs   k laptop shell   g laptop screen   b beanbag
+ *   h hair   s skin   S skin shade   e eye
+ *   c hoodie   C hoodie lit   d hoodie shade
+ *   p legs   P legs lit   k laptop shell   K keyboard deck
+ *   g laptop screen   b beanbag   v beanbag shadow
  */
 const SPRITE = [
-  "................................",
-  ".......hhhhh....................",
-  "......hhhhhhh...................",
-  "......hhsssss...................",
-  "......hhssses...................",
-  "......hhsssss...................",
-  "......hhssss....................",
-  ".........sss....................",
-  "......ccccccc...................",
-  ".....dcccccccc...........ggk....",
-  ".....dccccccccc..........ggk....",
-  "....dcccccccccc.........ggk.....",
-  ".bbbdcccccccccccc.......ggk.....",
-  "bbbbdccccccccccccc.....ggk......",
-  "bbbbdccccccccccc.sss...ggk......",
-  "bbbbdcccccccccckkkkkkkkkkk......",
-  "bbbbdccccccccc..kkkkkkkkkk......",
-  "bbbbbbccccccppppppppppppp.......",
-  "bbbbbbbbbpppppppppppppppppbbb...",
-  "bbbbbbbbbpppppppppppppppppbb....",
-  "bbbbbbbbbbbbbbbbbbbbbbbpppppbb..",
-  "bbbbbbbbbbbbbbbbbbbbbbbbppppbbb.",
-  ".bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.",
-  "..bbbbbbbbbbbbbbbbbbbbbbbbbbbb..",
+  "....................h...................................",
+  ".................hhhhhhh................................",
+  "................hhhhhhhhh...............................",
+  "...............hhhhhhhhhhh..............................",
+  "...............hhhhhssshhh..............................",
+  "..............hhhhssssssshh.............................",
+  "..............hhhsssssssssh.............................",
+  "..............hhhssssssseeh.............................",
+  "..............hhssssssssees.............................",
+  "..............hhssssssssssS.............................",
+  "...............hsssssssssss....................ggg......",
+  "...............hhsssssssss....................gggkkk....",
+  "................hsssssssss....................gggkkk....",
+  ".................hsssssSSS....................gggkk.....",
+  "..................sssssSSS...................gggkkk.....",
+  "..................Ssssss.....................gggkk......",
+  ".................cSssssscc...................gggkk......",
+  "..........b...dccccssssscCcc................gggkkk......",
+  "......bbbbbbbdddcccssssCCCCC................gggkk.......",
+  "....bbbbbbbbdddddcccsssCCCCCC...............gggkk.......",
+  "...bbbbbbbbbdddddcccccCCCCCCCC.CCCCCC......gggkkk.......",
+  "..bbbbbbbbbbbddddccccccCCCCCCCCCsssss......gggkk........",
+  "..bbbbbbbbbbbddddccccccCCCCCCCCCsssss.....gggkkk........",
+  ".bbbbbbbbbbbbdddddccccccCCCCKKKKsssssKKKKKgggkkk........",
+  ".bbbbbbbbbbbbdddddcccccccCCCkkkkkkkkkkkkkkkkgkk.........",
+  "bbbbbbbbbbbbbbddddccccccccCCkkkkkkkkkkkkkkkkkk..........",
+  "bbbbbbbbbbbbbbddddccccccccCCkkkkkkkkkkkkkkkkkk..........",
+  "bbbbbbbbbbbbbbdddddcccccccccCCCPPPPpppppppppppbb........",
+  "bbbbbbbbbbbbbbdddddcccccccccPPppppppppppppppppbbb.......",
+  "bbbbbbbbbbbbbbbdddccccccccccppppppppppppppppppbbbbbb....",
+  "bbbbbbbbbbbbbbbbdbbbcccpppppppppppppppppppppppbbbbbbbb..",
+  "bbbbbbbbbbbbbbbbbbbbppppppppppppppppppppppppppbbbbbbbbb.",
+  "bbbbbbbbbbbbbbbbbbbbpppppppppppppppppppbppppppbbbbbvbbbb",
+  "bbbbbbbbbbbbbbbbvvvvvppppppppppppvvvvbbbpppppppvvvvvvvvv",
+  "bbbbbbbbbbbbvvvvvvvvvvpppppvvvvvvvvvvvvvvppppppvvvvvvvvv",
+  "bbbbbbbbbvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvpppppppvvvvvvvv",
+  "bbbbbbbvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvppppppvvvvvvvv",
+  "bbbbbbvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvppppppvvvvvvvv",
+  "bbbbvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvpppppppvvvvvvv",
+  "bbbvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvpppppvvvvvvvv",
 ];
 
 const SPRITE_W = SPRITE[0].length;
@@ -69,45 +87,55 @@ const PALETTES: Record<"dark" | "light", Palette> = {
   dark: {
     base: [9, 9, 11],
     nebula: [150, 170, 165],
-    nebulaAlpha: [0.07, 0.17],
+    nebulaAlpha: [0.15, 0.32],
     star: [203, 213, 225],
     starAccent: [52, 211, 153],
     glow: [167, 243, 208],
-    rim: [54, 72, 94],
+    rim: [92, 112, 140],
     shooting: true,
     additive: true,
     sprite: {
       h: [58, 44, 38],
       s: [214, 154, 114],
+      S: [172, 118, 84],
       e: [26, 20, 18],
       c: [62, 76, 94],
-      d: [42, 52, 66],
+      C: [84, 100, 122],
+      d: [40, 50, 64],
       p: [48, 58, 72],
+      P: [68, 82, 100],
       k: [30, 38, 50],
+      K: [56, 74, 80],
       g: [167, 243, 208],
-      b: [34, 44, 60],
+      b: [46, 58, 78],
+      v: [24, 32, 45],
     },
   },
   light: {
     base: [231, 239, 247],
     nebula: [118, 139, 165],
-    nebulaAlpha: [0.08, 0.2],
+    nebulaAlpha: [0.14, 0.30],
     star: [120, 140, 165],
     starAccent: [245, 158, 11],
     glow: [253, 230, 160],
-    rim: [206, 217, 229],
+    rim: [216, 226, 238],
     shooting: false,
     additive: false,
     sprite: {
       h: [62, 46, 38],
       s: [206, 146, 106],
+      S: [168, 112, 80],
       e: [40, 30, 26],
       c: [88, 104, 124],
-      d: [66, 80, 98],
+      C: [112, 128, 148],
+      d: [64, 78, 96],
       p: [72, 86, 104],
+      P: [96, 110, 128],
       k: [58, 70, 86],
+      K: [92, 100, 104],
       g: [255, 244, 198],
       b: [166, 181, 197],
+      v: [136, 151, 169],
     },
   },
 };
@@ -165,7 +193,7 @@ const FRAME_MS = 1000 / 30;
 
 /** Fades the band's top edge into the page so it has no hard seam. */
 const FADE =
-  "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 20%, rgba(0,0,0,1) 52%)";
+  "linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.5) 10%, rgba(0,0,0,1) 26%)";
 
 interface Star {
   x: number;
@@ -252,10 +280,12 @@ export function FooterScene({ className = "" }: { className?: string }) {
           const n =
             0.62 * noise(u * latA, v * 3, latA, 11) +
             0.38 * noise(u * latB, v * 6, latB, 29);
-          let density = (n - 0.4) / 0.4;
+          let density = (n - 0.42) / 0.38;
           if (density <= 0) continue;
-          // Denser toward the floor so the scene has a horizon.
-          density = Math.min(1, density) * (0.6 + 0.6 * v);
+          // An exponent above 1 thins the cloud edges much faster than
+          // their cores, so the field breaks into clumps and voids instead of
+          // an even stipple; the v term keeps it denser near the floor.
+          density = Math.pow(Math.min(1, density), 1.7) * (0.6 + 0.75 * v);
           // Probability dithering is what gives the stippled, pixelled look.
           if (rand(cx, cy, 101) > density) continue;
           o.fillStyle = rand(cx, cy, 211) > 0.78 ? lit : dim;
@@ -271,7 +301,7 @@ export function FooterScene({ className = "" }: { className?: string }) {
         x: rand(i, 1, 7) * w,
         y: rand(i, 2, 7) * h,
         size: rand(i, 3, 7) > 0.84 ? 2 : 1,
-        alpha: 0.16 + rand(i, 4, 7) * 0.5,
+        alpha: 0.22 + rand(i, 4, 7) * 0.62,
         speed: 0.7 + rand(i, 5, 7) * 2.1,
         phase: rand(i, 6, 7) * Math.PI * 2,
         accent: rand(i, 7, 7) > 0.94,
@@ -279,12 +309,14 @@ export function FooterScene({ className = "" }: { className?: string }) {
     };
 
     const buildSprite = () => {
-      const scale = w < 520 ? 3 : w < 900 ? 4 : 5;
+      const scale = w < 520 ? 2 : 3;
       // "Left-ish" rather than wedged into the corner, and never off-screen.
       const originX = Math.round(
         Math.min(Math.max(w * 0.15, 32), 260)
       );
-      const originY = Math.round(h - SPRITE_H * scale + scale);
+      // Let the bottom of the beanbag bleed off the canvas so it is
+      // planted rather than floating on the band's edge.
+      const originY = Math.round(h - SPRITE_H * scale + scale * 2);
 
       // Average the screen pixels to find where the light actually comes from.
       let sx = 0;
@@ -301,7 +333,7 @@ export function FooterScene({ className = "" }: { className?: string }) {
       });
       lightX = originX + ((n ? sx / n : 0) + 0.5) * scale;
       lightY = originY + ((n ? sy / n : 0) + 0.5) * scale;
-      lightReach = scale * 22;
+      lightReach = scale * 34;
 
       pixels = [];
       SPRITE.forEach((row, ry) => {
@@ -321,8 +353,8 @@ export function FooterScene({ className = "" }: { className?: string }) {
             y,
             key,
             base,
-            lit: Math.exp(-dist / (scale * 11)) * facing,
-            hand: key === "s" && ry >= 12,
+            lit: Math.exp(-dist / (scale * 20)) * facing,
+            hand: key === "s" && ry >= 23 && rx >= 30,
           });
         }
       });
@@ -330,13 +362,17 @@ export function FooterScene({ className = "" }: { className?: string }) {
       // Light the beanbag's top edge so it reads as a rounded mass — but
       // only where the bag is genuinely the topmost pixel in its column,
       // otherwise the rim becomes a bright crease under the legs.
-      const topmost = new Map<number, SpritePixel>();
+      const byColumn = new Map<number, SpritePixel[]>();
       for (const p of pixels) {
-        const prev = topmost.get(p.x);
-        if (!prev || p.y < prev.y) topmost.set(p.x, p);
+        const col = byColumn.get(p.x);
+        if (col) col.push(p);
+        else byColumn.set(p.x, [p]);
       }
-      topmost.forEach((p) => {
-        if (p.key === "b") p.base = pal.rim;
+      byColumn.forEach((col) => {
+        col.sort((a, b) => a.y - b.y);
+        if (col[0]?.key !== "b") return;
+        col[0].base = pal.rim;
+        if (col[1]?.key === "b") col[1].base = mix(pal.sprite.b, pal.rim, 0.45);
       });
 
       // A dithered cone of light, on the same pixel grid as the nebula.
@@ -397,6 +433,8 @@ export function FooterScene({ className = "" }: { className?: string }) {
       // Floor colour, faded out toward the top edge of the band.
       const bg = ctx.createLinearGradient(0, 0, 0, h);
       bg.addColorStop(0, rgba(pal.base, 0));
+      bg.addColorStop(0.16, rgba(pal.base, 0.85));
+      bg.addColorStop(0.3, rgba(pal.base, 1));
       bg.addColorStop(1, rgba(pal.base, 1));
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
@@ -574,7 +612,7 @@ export function FooterScene({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none relative h-[150px] w-full select-none sm:h-[210px] ${className}`}
+      className={`pointer-events-none relative h-[170px] w-full select-none sm:h-[240px] ${className}`}
     >
       <canvas
         ref={canvasRef}
