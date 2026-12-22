@@ -73,6 +73,19 @@ export const TYPE_META: Record<
 export const contributions: Contribution[] = [
   {
     type: "advisory",
+    ref: "GHSA-f3rx-4p9r-fvwv",
+    title:
+      "EXT4Reader trusts extent counts and directory entry lengths from a container's own filesystem, so a container can crash the API server",
+    target: "apple/containerization",
+    description:
+      "container export and container commit parse the container's root filesystem on the host with EXT4Reader, inside the API server that all of the user's containers share. The reader looped over the entry count in an extent header, and followed the record and name lengths in a directory entry, without checking either against the bytes it actually had, so an oversized value made it slice past the end of the buffer and the Swift runtime aborted the process. Root in a default container can write those fields through the block device, with no extra capabilities and no --privileged. The impact is a crash only: no memory is read or written outside the buffer. Present since the first release. Rated medium, fixed in containerization 0.60.1 and container 1.8.0; credited in the advisory as a finder.",
+    date: "2026-12-15",
+    status: "Published",
+    url: "https://github.com/apple/containerization/security/advisories/GHSA-f3rx-4p9r-fvwv",
+    tags: ["swift", "security", "dos", "ext4"],
+  },
+  {
+    type: "advisory",
     ref: "GHSA-rq7v-q562-vwcq",
     title:
       "Symlinks in a tar archive let a write land outside the extraction directory",
